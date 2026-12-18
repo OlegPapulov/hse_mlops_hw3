@@ -1,0 +1,8 @@
+# Candidate: ОДНО изменение относительно baseline — гибридное переранжирование
+# (косинус + словарное совпадение) тех же кандидатов из pgvector.
+inherit: baseline.yaml
+config_version: candidate-1.0
+
+retrieval:
+  rerank: hybrid
+  lexical_weight: 0.35

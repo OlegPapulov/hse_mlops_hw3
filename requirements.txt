@@ -1,0 +1,13 @@
+# Прямые зависимости, версии зафиксированы (Python 3.12, образ python:3.12.8-slim-bookworm).
+fastapi==0.168.2
+starlette==1.7.0
+uvicorn==0.54.0
+httpx==0.29.0
+openai==3.72.0
+psycopg[binary]==3.3.10
+psycopg-binary==3.3.10
+psycopg-pool==3.3.4
+pydantic==2.13.5
+PyYAML==6.0.3
+pytest==9.1.1
+pytest-asyncio==1.5.0

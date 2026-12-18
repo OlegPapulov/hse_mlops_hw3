@@ -1,0 +1,36 @@
+# Версионируемая конфигурация агента. Любое изменение -> новый config_version.
+config_version: baseline-1.0
+prompt_file: prompts/system_v1.md
+
+model:
+  # имя и адрес модели можно переопределить через LLM_MODEL / LLM_BASE_URL в .env
+  chat: gpt-4o-mini
+  temperature: 0.0
+  max_output_tokens: 700
+  # цены USD за 1M токенов для оценки стоимости (постфактум, не жёсткий лимит)
+  price_input_per_m: 0.15
+  price_output_per_m: 0.60
+
+embeddings:
+  model: text-embedding-3-small
+
+retrieval:
+  chunk_max_chars: 600
+  top_k: 4            # фрагментов в контексте
+  candidates: 12      # сколько кандидатов достаём из pgvector перед ранжированием
+  rerank: none        # baseline: только косинусная близость
+  lexical_weight: 0.0
+  memory_top_k: 5
+
+runtime:
+  max_llm_calls: 6          # шагов агента на запрос
+  max_tool_calls: 8
+  max_repeat_call: 2        # одинаковый (инструмент, аргументы) больше N раз -> отказ
+  max_input_chars: 24000    # бюджет сериализованного входа модели
+  history_pairs: 6
+  request_timeout_s: 90
+  llm_timeout_s: 40
+  llm_retries: 2            # повторы на 429/5xx/таймаут в пределах общего срока
+  tool_timeout_s: 10
+  write_retries: 2          # повторы записи обращения с тем же ключом идемпотентности
+  max_concurrent_requests: 8

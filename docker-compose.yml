@@ -1,0 +1,65 @@
+name: ${COMPOSE_PROJECT_NAME:-nimbusdesk}
+
+x-app: &app
+  build:
+    context: .
+    args:
+      GIT_SHA: ${GIT_SHA:-unknown}
+  image: nimbusdesk-app:${GIT_SHA:-dev}
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql://nimbus:nimbus@db:5432/nimbus
+    DOMAIN_URL: http://domain:8001
+    AGENT_CONFIG: ${CONFIG:-baseline}
+    GIT_SHA: ${GIT_SHA:-unknown}
+  volumes:
+    - ./results:/app/results
+    - ./reports:/app/reports
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus
+      POSTGRES_DB: nimbus
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  domain:
+    <<: *app
+    command: uvicorn nimbus.domain:app --host 0.0.0.0 --port 8001
+    ports: ["127.0.0.1:${DOMAIN_PORT:-8001}:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 3s
+      retries: 20
+
+  agent:
+    <<: *app
+    command: uvicorn nimbus.app:app_factory --factory --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:${AGENT_PORT:-8000}:8000"]
+    environment:
+      DATABASE_URL: postgresql://nimbus:nimbus@db:5432/nimbus
+      DOMAIN_URL: http://domain:8001
+      AGENT_CONFIG: ${CONFIG:-baseline}
+      GIT_SHA: ${GIT_SHA:-unknown}
+      AGENT_URL: http://localhost:8000
+    depends_on:
+      db:
+        condition: service_healthy
+      domain:
+        condition: service_healthy
+
+volumes:
+  pg:
