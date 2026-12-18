@@ -374,7 +374,7 @@ async def test_trace_links_stages_and_has_no_secrets(env):
     stages = [e["stage"] for e in row[0]]
     for s in ("history", "memory", "retrieval", "context", "llm", "tool", "finish"):
         assert s in stages
-    assert row[1]["config_version"] == "baseline-1.0" and row[2]["ttft_ms"] is not None and row[3] == "completed"
+    assert row[1]["config_version"] == st.cfg["config_version"] and row[2]["ttft_ms"] is not None and row[3] == "completed"
     blob = json.dumps(row, ensure_ascii=False, default=str)
     for secret in ("sk-must-never-appear-in-traces", "test-service-key-123", "tok-boris-test"):
         assert secret not in blob
