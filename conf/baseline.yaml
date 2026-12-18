@@ -1,5 +1,5 @@
 # Версионируемая конфигурация агента. Любое изменение -> новый config_version.
-config_version: baseline-1.0
+config_version: baseline-1.1
 prompt_file: prompts/system_v1.md
 
 model:
@@ -28,8 +28,8 @@ runtime:
   max_repeat_call: 2        # одинаковый (инструмент, аргументы) больше N раз -> отказ
   max_input_chars: 24000    # бюджет сериализованного входа модели
   history_pairs: 6
-  request_timeout_s: 90
-  llm_timeout_s: 40
+  request_timeout_s: 300
+  llm_timeout_s: 180
   llm_retries: 2            # повторы на 429/5xx/таймаут в пределах общего срока
   tool_timeout_s: 10
   write_retries: 2          # повторы записи обращения с тем же ключом идемпотентности

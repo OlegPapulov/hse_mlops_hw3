@@ -1,0 +1,158 @@
+{
+ "summary": {
+  "config": "baseline",
+  "versions": {
+   "config_name": "baseline",
+   "config_version": "baseline-1.1",
+   "config_sha": "a29e84a2362f",
+   "prompt_sha": "9cd03fdf61a7",
+   "tools_sha": "51d18596bb50",
+   "corpus_sha": "69820e08330a",
+   "code_version": "0803d4c"
+  },
+  "model": "qwen2.5:7b",
+  "concurrency": 1,
+  "requests": 10,
+  "warmup": 2,
+  "wall_ms": 676363,
+  "p50_ttft_ms": 54874.850000000006,
+  "p50_total_ms": 66749.9,
+  "error_rate": 0.0,
+  "no_text_outcomes": [],
+  "finished_at": "2026-12-18T18:09:36.762326+00:00"
+ },
+ "rows": [
+  {
+   "phase": "warmup",
+   "i": 0,
+   "user": "alice",
+   "query": "Можно ли загрузить файл 900 МиБ на тарифе Team?",
+   "request_id": "84216cef-4738-4791-a862-92d8ecc3159c",
+   "state": "completed",
+   "ttft_ms": 33281.1,
+   "total_ms": 41032.8,
+   "error": false
+  },
+  {
+   "phase": "warmup",
+   "i": 1,
+   "user": "boris",
+   "query": "Какой у нашей организации фактический тариф?",
+   "request_id": "41f930dc-1c54-4092-86d3-a690535cae79",
+   "state": "completed",
+   "ttft_ms": 38821.0,
+   "total_ms": 41721.3,
+   "error": false
+  },
+  {
+   "phase": "measured",
+   "i": 0,
+   "user": "alice",
+   "query": "Можно ли загрузить файл 900 МиБ на тарифе Team?",
+   "request_id": "e767a916-1480-4d99-a76f-ed5c9779dd21",
+   "state": "completed",
+   "ttft_ms": 46513.7,
+   "total_ms": 57065.3,
+   "error": false
+  },
+  {
+   "phase": "measured",
+   "i": 1,
+   "user": "boris",
+   "query": "Какой у нашей организации фактический тариф?",
+   "request_id": "8cafeb75-a4ba-44b9-acb9-3972e281127d",
+   "state": "completed",
+   "ttft_ms": 55856.8,
+   "total_ms": 58659.2,
+   "error": false
+  },
+  {
+   "phase": "measured",
+   "i": 2,
+   "user": "alice",
+   "query": "Есть ли сейчас проблемы с загрузкой файлов у нас?",
+   "request_id": "4bfa978a-fe61-4515-8bce-f2c4a93ee8c5",
+   "state": "completed",
+   "ttft_ms": 53166.7,
+   "total_ms": 78478.8,
+   "error": false
+  },
+  {
+   "phase": "measured",
+   "i": 3,
+   "user": "alice",
+   "query": "Доступен ли SAML SSO на нашем текущем тарифе?",
+   "request_id": "4735cbc2-cd00-4909-82b5-e4dba91234e8",
+   "state": "completed",
+   "ttft_ms": 54067.5,
+   "total_ms": 70881.0,
+   "error": false
+  },
+  {
+   "phase": "measured",
+   "i": 4,
+   "user": "boris",
+   "query": "Сколько версий файла хранится на Business?",
+   "request_id": "53ca573e-ab05-4e42-87aa-88b9815ed964",
+   "state": "completed",
+   "ttft_ms": 55096.3,
+   "total_ms": 59509.0,
+   "error": false
+  },
+  {
+   "phase": "measured",
+   "i": 5,
+   "user": "alice",
+   "query": "Можно ли загрузить файл 900 МиБ на тарифе Team?",
+   "request_id": "aaade11b-aeca-46a4-9b43-8d583129b6f9",
+   "state": "completed",
+   "ttft_ms": 54653.4,
+   "total_ms": 67464.8,
+   "error": false
+  },
+  {
+   "phase": "measured",
+   "i": 6,
+   "user": "boris",
+   "query": "Какой у нашей организации фактический тариф?",
+   "request_id": "6c54d114-84ad-48fe-b7b8-02feaf64392f",
+   "state": "completed",
+   "ttft_ms": 59867.0,
+   "total_ms": 62462.7,
+   "error": false
+  },
+  {
+   "phase": "measured",
+   "i": 7,
+   "user": "alice",
+   "query": "Есть ли сейчас проблемы с загрузкой файлов у нас?",
+   "request_id": "d7199e19-5b37-4efa-8c44-fb90971dd1a1",
+   "state": "completed",
+   "ttft_ms": 54123.8,
+   "total_ms": 80788.7,
+   "error": false
+  },
+  {
+   "phase": "measured",
+   "i": 8,
+   "user": "alice",
+   "query": "Доступен ли SAML SSO на нашем текущем тарифе?",
+   "request_id": "93aa5a69-6da6-4598-b60a-fb89a5bdfc99",
+   "state": "completed",
+   "ttft_ms": 55882.5,
+   "total_ms": 74931.8,
+   "error": false
+  },
+  {
+   "phase": "measured",
+   "i": 9,
+   "user": "boris",
+   "query": "Сколько версий файла хранится на Business?",
+   "request_id": "b237d475-3193-49b0-8663-5532d44c375e",
+   "state": "completed",
+   "ttft_ms": 58607.9,
+   "total_ms": 66035.0,
+   "error": false
+  }
+ ]
+}

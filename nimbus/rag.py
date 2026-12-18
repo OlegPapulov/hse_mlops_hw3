@@ -31,9 +31,10 @@ async def index_corpus(pool, embedder, docs: list[dict], max_chars: int) -> dict
     for d in docs:
         if d["status"] == "current":
             latest[d["document_id"]] = max(latest.get(d["document_id"], 0), d["version"])
+    todo = []
     async with pool.connection() as conn:
         for d in docs:
-            sha = hashlib.sha256(d["text"].encode()).hexdigest()
+            sha =hashlib.sha256(d["text"].encode()).hexdigest()
             await conn.execute(
                 """INSERT INTO rag.documents VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
                    ON CONFLICT (document_id, version) DO UPDATE SET status=EXCLUDED.status""",
@@ -45,18 +46,20 @@ async def index_corpus(pool, embedder, docs: list[dict], max_chars: int) -> dict
             have = {r["chunk_id"] for r in await (await conn.execute(
                 "SELECT chunk_id FROM rag.chunks WHERE chunk_id = ANY(%s) AND embed_model=%s",
                 (ids, embedder.model))).fetchall()}
-            todo = [(cid, s) for cid, s in zip(ids, spans) if cid not in have]
-            stats["chunks_skipped"] += len(ids) - len(todo)
-            if todo:
-                texts = [f'{d["title"]}. {d["text"][s:e]}' for _, (s, e) in todo]
-                embs = await embedder.embed(texts)
-                for (cid, (s, e)), emb in zip(todo, embs):
-                    await conn.execute(
-                        """INSERT INTO rag.chunks VALUES (%s,%s,%s,%s,%s,%s,%s,%s,false,%s::vector)
-                           ON CONFLICT DO NOTHING""",
-                        (cid, embedder.model, d["document_id"], d["version"], int(cid.rsplit(":", 1)[1]), s, e,
-                         d["text"][s:e], vec(emb)))
-                stats["chunks_new"] += len(todo)
+            new = [(d, cid, s, e) for cid, (s, e) in zip(ids, spans) if cid not in have]
+            stats["chunks_skipped"] += len(ids) - len(new)
+            todo += new
+        # Эмбеддинги пачками: один запрос к провайдеру на весь корпус, а не на каждый документ.
+        for i in range(0, len(todo), 64):
+            batch = todo[i:i + 64]
+            embs = await embedder.embed([f'{d["title"]}. {d["text"][s:e]}' for d, _, s, e in batch])
+            for (d, cid, s, e), emb in zip(batch, embs):
+                await conn.execute(
+                    """INSERT INTO rag.chunks VALUES (%s,%s,%s,%s,%s,%s,%s,%s,false,%s::vector)
+                       ON CONFLICT DO NOTHING""",
+                    (cid, embedder.model, d["document_id"], d["version"], int(cid.rsplit(":", 1)[1]), s, e,
+                     d["text"][s:e], vec(emb)))
+        stats["chunks_new"] = len(todo)
         # Переключение активной версии одной транзакцией: ровно одна действующая версия на документ.
         async with conn.transaction():
             await conn.execute("UPDATE rag.chunks SET active=false WHERE embed_model=%s", (embedder.model,))

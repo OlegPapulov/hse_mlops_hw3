@@ -1,0 +1,13 @@
+phase,i,user,query,request_id,state,ttft_ms,total_ms,error
+warmup,0,alice,Можно ли загрузить файл 900 МиБ на тарифе Team?,b8fb51d0-1ad3-4da1-83ba-a24bd0b71cee,completed,74371.5,86655.9,False
+warmup,1,boris,Какой у нашей организации фактический тариф?,c0e2904c-14ea-47d6-a0c4-aa3de4dcdb08,completed,73062.3,77409.0,False
+measured,0,alice,Можно ли загрузить файл 900 МиБ на тарифе Team?,c31d8969-a4da-476f-87eb-9d8af39d014d,completed,65811.9,82546.8,False
+measured,1,boris,Какой у нашей организации фактический тариф?,e316fdbd-4569-4318-ba34-6d9e04cde7d3,completed,73620.1,77163.9,False
+measured,2,alice,Есть ли сейчас проблемы с загрузкой файлов у нас?,8f2ed0ae-1953-402b-ae64-7f11beaf123c,timeout,65593.9,90328.7,True
+measured,3,alice,Доступен ли SAML SSO на нашем текущем тарифе?,419e2b67-12de-47cf-9c28-3d3e7401147b,completed,65353.6,87073.1,False
+measured,4,boris,Сколько версий файла хранится на Business?,6670ca29-cf79-43ad-ab42-5956270d7b31,completed,65716.9,72880.8,False
+measured,5,alice,Можно ли загрузить файл 900 МиБ на тарифе Team?,221879bd-e295-413a-a000-a22c075d6c9f,completed,67414.3,83965.3,False
+measured,6,boris,Какой у нашей организации фактический тариф?,c85cb698-7da8-46e5-b3a9-fcfd0fa0fb04,completed,74255.8,78796.3,False
+measured,7,alice,Есть ли сейчас проблемы с загрузкой файлов у нас?,509d3939-5e2c-43cb-80a3-5ebaf40baf86,timeout,65624.7,90344.5,True
+measured,8,alice,Доступен ли SAML SSO на нашем текущем тарифе?,b7b60a3c-15ff-4d8e-a241-50d73bae6779,completed,64428.2,86808.9,False
+measured,9,boris,Сколько версий файла хранится на Business?,202b12d8-4f55-4c7d-b57b-bbdf9b37feaa,completed,66378.9,73422.7,False
